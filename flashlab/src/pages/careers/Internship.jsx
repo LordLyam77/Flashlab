@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import "./Intership.css";
 
 export default function Internship() {
@@ -53,7 +54,7 @@ export default function Internship() {
   }, []);
 
   return (
-    <>
+    <div className="internship-page">
       {/* PAGE HERO */}
       <section className="page-hero" style={{ paddingTop: "220px" }}>
         <div className="wrap hero-inner">
@@ -107,14 +108,14 @@ export default function Internship() {
                 Our 3 to 6 month programme gives you hands-on experience, direct mentorship from industry veterans, and a portfolio you can actually be proud of.<br />
                 Top performers get fast-tracked to full-time roles.
               </p>
-              <a
-                href="career.html#open-positions"
+              <Link
+                to="/careers"
                 data-open-role="intern"
                 className="btn-primary"
                 onClick={handleOpenRole}
               >
                 Apply for Internship <i className="ri-arrow-right-up-line"></i>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -299,15 +300,15 @@ export default function Internship() {
       <div className="contact-band">
         <h2>Ready to <em>Start Learning?</em></h2>
         <p>Apply now and begin your creative journey with one of Goa's most exciting agencies.</p>
-        <a
-          href="career.html#open-positions"
+        <Link
+          to="/careers"
           data-open-role="intern"
           className="btn-dark"
           onClick={handleOpenRole}
         >
           Apply for Internship <i className="ri-arrow-right-up-line"></i>
-        </a>
+        </Link>
       </div>
-    </>
+    </div>
   );
 }

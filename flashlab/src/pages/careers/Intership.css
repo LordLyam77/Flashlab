@@ -4,7 +4,7 @@
    ============================================================ */
 
 /* PAGE HERO */
-.page-hero {
+.internship-page .page-hero {
   padding-top: 50px;
   padding-bottom: 80px;
   background: var(--bg);
@@ -12,12 +12,12 @@
   overflow: hidden;
 }
 
-.hero-inner {
+.internship-page .hero-inner {
   position: relative;
   z-index: 1;
 }
 
-.hero-eyebrow {
+.internship-page .hero-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -29,14 +29,14 @@
   margin-bottom: 20px;
 }
 
-.hero-eyebrow span {
+.internship-page .hero-eyebrow span {
   display: inline-block;
   width: 28px;
   height: 2px;
   background: var(--green);
 }
 
-.page-hero h1 {
+.internship-page .page-hero h1 {
   font-family: 'Bebas Neue', sans-serif;
   font-size: clamp(3.5rem, 9vw, 8rem);
   line-height: 0.95;
@@ -46,14 +46,14 @@
   margin-bottom: 10px;
 }
 
-.page-hero h1 em {
+.internship-page .page-hero h1 em {
   font-style: normal;
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
   color: var(--accent2);
 }
 
-.page-hero-sub {
+.internship-page .page-hero-sub {
   font-size: 1.05rem;
   color: var(--text2);
   max-width: 580px;
@@ -62,15 +62,15 @@
 }
 
 /* SECTION BASE */
-.section {
+.internship-page .section {
   padding: 96px 0;
 }
 
-.section-alt {
+.internship-page .section-alt {
   background: var(--bg2);
 }
 
-.sec-eyebrow {
+.internship-page .sec-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -82,14 +82,14 @@
   margin-bottom: 14px;
 }
 
-.sec-eyebrow span {
+.internship-page .sec-eyebrow span {
   display: inline-block;
   width: 22px;
   height: 2px;
   background: var(--green);
 }
 
-.sec-heading {
+.internship-page .sec-heading {
   font-family: 'Bebas Neue', sans-serif;
   font-size: clamp(2.2rem, 5vw, 4rem);
   letter-spacing: 1.5px;
@@ -98,19 +98,19 @@
   line-height: 1.05;
 }
 
-.sec-heading em {
+.internship-page .sec-heading em {
   font-style: normal;
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
   color: var(--accent2);
 }
 
-.centered {
+.internship-page .centered {
   text-align: center;
 }
 
 /* OVERVIEW SPLIT */
-.overview-split {
+.internship-page .overview-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 72px;
@@ -118,17 +118,17 @@
 }
 
 @media (max-width: 900px) {
-  .overview-split {
+  .internship-page .overview-split {
     grid-template-columns: 1fr;
     gap: 40px;
   }
 }
 
-.overview-img-wrap {
+.internship-page .overview-img-wrap {
   position: relative;
 }
 
-.overview-img-main {
+.internship-page .overview-img-main {
   width: 100%;
   height: 460px;
   object-fit: contain;
@@ -136,7 +136,7 @@
   display: block;
 }
 
-.img-badge {
+.internship-page .img-badge {
   position: absolute;
   bottom: -24px;
   right: 2px;
@@ -151,14 +151,14 @@
   gap: 2px;
 }
 
-.img-badge strong {
+.internship-page .img-badge strong {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 2rem;
   color: var(--dark);
   line-height: 1;
 }
 
-.img-badge span {
+.internship-page .img-badge span {
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -167,26 +167,26 @@
 }
 
 @media (max-width: 560px) {
-  .img-badge {
+  .internship-page .img-badge {
     width: 80px;
     height: 80px;
     bottom: -16px;
     right: -10px;
   }
 
-  .img-badge strong {
+  .internship-page .img-badge strong {
     font-size: 1.4rem;
   }
 }
 
-.overview-content p {
+.internship-page .overview-content p {
   font-size: 0.97rem;
   color: var(--text2);
   line-height: 1.78;
   margin-bottom: 20px;
 }
 
-.btn-primary {
+.internship-page .btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -202,7 +202,7 @@
   transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
 
-.btn-primary:hover {
+.internship-page .btn-primary:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
   opacity: 0.9;
@@ -213,7 +213,7 @@
    overrides grid-template-columns from repeat(3,1fr) [the shared
    service-category.css default] to repeat(5,1fr) for this page only.
    Using the 5-column value here to match the live site exactly. */
-.design-grid {
+.internship-page .design-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 2px;
@@ -221,7 +221,7 @@
 }
 
 @media (max-width: 900px) {
-  .design-grid {
+  .internship-page .design-grid {
     display: flex;
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -232,10 +232,10 @@
     background: transparent;
     padding-bottom: 12px;
   }
-  .design-grid::-webkit-scrollbar {
+  .internship-page .design-grid::-webkit-scrollbar {
     display: none;
   }
-  .design-card {
+  .internship-page .design-card {
     flex: 0 0 45%;
     scroll-snap-align: center;
     border-radius: 8px;
@@ -244,12 +244,12 @@
 }
 
 @media (max-width: 600px) {
-  .design-card {
+  .internship-page .design-card {
     flex: 0 0 85%;
   }
 }
 
-.design-card {
+.internship-page .design-card {
   background: var(--card);
   padding: 40px 30px;
   position: relative;
@@ -257,7 +257,7 @@
   transition: background 0.3s;
 }
 
-.design-card::after {
+.internship-page .design-card::after {
   content: '';
   position: absolute;
   bottom: 0;
@@ -270,11 +270,11 @@
   transition: transform 0.4s;
 }
 
-.design-card:hover::after {
+.internship-page .design-card:hover::after {
   transform: scaleX(1);
 }
 
-.design-card-icon {
+.internship-page .design-card-icon {
   width: 52px;
   height: 52px;
   border-radius: 12px;
@@ -287,7 +287,7 @@
   margin-bottom: 20px;
 }
 
-.design-card h4 {
+.internship-page .design-card h4 {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 1.3rem;
   letter-spacing: 1px;
@@ -296,19 +296,19 @@
   margin-bottom: 10px;
 }
 
-.design-card p {
+.internship-page .design-card p {
   font-size: 0.84rem;
   color: var(--text2);
   line-height: 1.6;
 }
 
 /* CONTACT BAND */
-.contact-band {
+.internship-page .contact-band {
   padding: 20px;
   text-align: center;
 }
 
-.contact-band h2 {
+.internship-page .contact-band h2 {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 50px;
   text-transform: uppercase;
@@ -318,20 +318,20 @@
   margin-bottom: 16px;
 }
 
-.contact-band h2 em {
+.internship-page .contact-band h2 em {
   font-style: normal;
   font-family: 'Outfit', sans-serif;
   font-weight: 700;
   color: var(--accent2);
 }
 
-.contact-band p {
+.internship-page .contact-band p {
   font-size: 1rem;
   color: rgba(10, 10, 15, 0.6);
   margin-bottom: 36px;
 }
 
-.contact-band .btn-dark {
+.internship-page .contact-band .btn-dark {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -346,18 +346,18 @@
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.contact-band .btn-dark:hover {
+.internship-page .contact-band .btn-dark:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
 }
 
 /* BENEFITS GRID */
-.benefits-grid {
+.internship-page .benefits-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 32px;
 }
-.benefit-card {
+.internship-page .benefit-card {
   padding: 32px 28px;
   background: var(--bg2);
   border-radius: 8px;
@@ -365,7 +365,7 @@
 }
 
 @media (max-width: 768px) {
-  .benefits-grid {
+  .internship-page .benefits-grid {
     display: flex !important;
     flex-wrap: nowrap !important;
     overflow-x: auto;
@@ -375,8 +375,8 @@
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
-  .benefits-grid::-webkit-scrollbar { display: none; }
-  .benefit-card {
+  .internship-page .benefits-grid::-webkit-scrollbar { display: none; }
+  .internship-page .benefit-card {
     flex: 0 0 85% !important;
     width: 85% !important;
     scroll-snap-align: center;
@@ -384,14 +384,14 @@
 }
 
 /* MARQUEE */
-.marquee-strip {
+.internship-page .marquee-strip {
   width: 100%;
   overflow: hidden;
   position: relative;
   white-space: nowrap;
 }
 
-.marquee-track {
+.internship-page .marquee-track {
   display: flex;
   width: max-content;
   align-items: center;
@@ -399,7 +399,7 @@
   animation: marquee 25s linear infinite;
 }
 
-.marquee-track span {
+.internship-page .marquee-track span {
   flex-shrink: 0;
   display: inline-block;
 }
@@ -414,25 +414,25 @@
 }
 
 @media (max-width: 768px) {
-  .marquee-track {
+  .internship-page .marquee-track {
     gap: 35px;
     animation-duration: 22s;
   }
-  .marquee-track span {
+  .internship-page .marquee-track span {
     font-size: 14px;
   }
 }
 
 @media (max-width: 480px) {
-  .marquee-strip {
+  .internship-page .marquee-strip {
     width: 100%;
     overflow: hidden;
   }
-  .marquee-track {
+  .internship-page .marquee-track {
     gap: 35px;
     animation-duration: 18s;
   }
-  .marquee-track span {
+  .internship-page .marquee-track span {
     font-size: 12px;
     white-space: nowrap;
   }
@@ -440,55 +440,55 @@
 
 /* MOBILE — page-wide overrides */
 @media (max-width: 768px) {
-  .page-hero {
+  .internship-page .page-hero {
     padding-top: 155px !important;
     padding-bottom: 24px !important;
   }
-  .section {
+  .internship-page .section {
     padding: 16px 0;
   }
   [style*="margin-bottom:48px"],
   [style*="margin-bottom: 48px"] {
     margin-bottom: 12px !important;
   }
-  .btn-primary {
+  .internship-page .btn-primary {
     padding: 12px 20px;
     font-size: 0.8rem;
   }
-  .page-hero h1 {
+  .internship-page .page-hero h1 {
     font-size: clamp(2.5rem, 10vw, 3.5rem) !important;
     line-height: 1.1;
   }
-  .page-hero-sub {
+  .internship-page .page-hero-sub {
     font-size: 0.95rem;
     padding: 0 10px;
   }
-  .overview-content {
+  .internship-page .overview-content {
     text-align: center;
     padding: 0 10px;
   }
-  .overview-content .sec-eyebrow {
+  .internship-page .overview-content .sec-eyebrow {
     justify-content: center;
   }
 }
 
 /* CONTACT BAND MOBILE FIX */
 @media (max-width: 640px) {
-  .contact-band {
+  .internship-page .contact-band {
     padding: 0 20px 40px !important;
   }
-  .contact-band h2 {
+  .internship-page .contact-band h2 {
     font-size: clamp(2.2rem, 8vw, 2.8rem) !important;
     word-break: break-word !important;
     line-height: 1.1 !important;
     margin-bottom: 16px !important;
   }
-  .contact-band p {
+  .internship-page .contact-band p {
     font-size: 0.95rem !important;
     margin-bottom: 24px !important;
     padding: 0 10px !important;
   }
-  .contact-band .btn-dark {
+  .internship-page .contact-band .btn-dark {
     width: auto !important;
     padding: 14px 32px !important;
   }

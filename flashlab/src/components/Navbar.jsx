@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import "./Navbar.css";
 
 export default function Navbar() {
@@ -79,13 +80,13 @@ export default function Navbar() {
       <div className="site-logo-bar">
         <a href="#">
           <img
-            src="images/logos/flashlab-logo.png"
+            src="/images/logos/flashlab-logo.png"
             alt="Flashlab Creative"
             className="logo-light"
             id="siteLogoImgLight"
           />
           <img
-            src="images/logos/flashlab-logo-dark.png"
+            src="/images/logos/flashlab-logo-dark.png"
             alt="Flashlab Creative"
             className="logo-dark"
             id="siteLogoImgDark"
@@ -178,22 +179,22 @@ export default function Navbar() {
               onMouseEnter={() => handleDesktopEnter("careers")}
               onMouseLeave={handleDesktopLeave}
             >
-              <a href="career.html">Careers</a>
+              <Link to="/careers">Careers</Link>
               <ul onMouseEnter={() => clearTimeout(hideTimerRef.current)} onMouseLeave={handleDesktopLeave}>
                 <li>
-                  <a href="html/career/internship.html"><i className="ri-user-add-line"></i>Internship</a>
+                  <Link to="/careers/internship"><i className="ri-user-add-line"></i>Internship</Link>
                 </li>
                 <li>
-                  <a href="html/career/join-fulltime.html"><i className="ri-briefcase-4-line"></i>Join Full Time</a>
+                  <Link to="/careers/join-fulltime"><i className="ri-briefcase-4-line"></i>Join Full Time</Link>
                 </li>
                 <li>
-                  <a href="html/career/freelance.html"><i className="ri-computer-line"></i>Freelance</a>
+                  <Link to="/careers/freelance"><i className="ri-computer-line"></i>Freelance</Link>
                 </li>
                 <li>
-                  <a href="html/career/influencer-signup.html"><i className="ri-star-line"></i>Influencer Sign Up</a>
+                  <Link to="/careers/influencer-signup"><i className="ri-star-line"></i>Influencer Sign Up</Link>
                 </li>
                 <li>
-                  <a href="html/career/hr-policy.html"><i className="ri-file-list-3-line"></i>HR Policy</a>
+                  <Link to="/careers/hr-policy"><i className="ri-file-list-3-line"></i>HR Policy</Link>
                 </li>
               </ul>
             </li>
@@ -326,19 +327,19 @@ export default function Navbar() {
             </button>
             <ul className={`mob-sub${openMobSection === "mob-sub-career" ? " open" : ""}`} id="mob-sub-career">
               <li>
-                <a href="html/career/internship.html" onClick={closeMobileMenu}>Internship</a>
+                <Link to="/careers/internship" onClick={closeMobileMenu}>Internship</Link>
               </li>
               <li>
-                <a href="html/career/join-fulltime.html" onClick={closeMobileMenu}>Join Full Time</a>
+                <Link to="/careers/join-fulltime" onClick={closeMobileMenu}>Join Full Time</Link>
               </li>
               <li>
-                <a href="html/career/freelance.html" onClick={closeMobileMenu}>Freelance</a>
+                <Link to="/careers/freelance" onClick={closeMobileMenu}>Freelance</Link>
               </li>
               <li>
-                <a href="html/career/influencer-signup.html" onClick={closeMobileMenu}>Influencer Sign Up</a>
+                <Link to="/careers/influencer-signup" onClick={closeMobileMenu}>Influencer Sign Up</Link>
               </li>
               <li>
-                <a href="html/career/hr-policy.html" onClick={closeMobileMenu}>HR Policy</a>
+                <Link to="/careers/hr-policy" onClick={closeMobileMenu}>HR Policy</Link>
               </li>
             </ul>
           </li>

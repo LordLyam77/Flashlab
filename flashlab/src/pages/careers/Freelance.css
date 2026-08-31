@@ -1,0 +1,622 @@
+/* ============================================================
+   FREELANCE.CSS
+   Self-contained stylesheet for Freelance.jsx (careers page).
+
+   Scope: only the styles Freelance.jsx's own markup needs
+   (page-hero, marquee, overview split, design-grid cards,
+   benefits-grid, contact-band). Navbar/Footer are separate
+   components with their own styling and are NOT covered here.
+
+   This is a de-duplicated, cascade-resolved extract of the
+   rules that originally lived in css/global.css and
+   css/services/service-category.css (loaded in that order),
+   so it reproduces the same final look on its own.
+
+   External dependencies this page's design relies on
+   (not bundled in a .css file, add these links/imports too):
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css');
+
+/* ============================================================
+   1. TOKENS
+   ============================================================ */
+:root {
+  --accent:       #a8e832;
+  --accent2:      #F56D43;
+  --font-head:    'Bebas Neue', sans-serif;
+  --font-body:    'Outfit', sans-serif;
+  --green:        #a8e832;
+  --dark:         #0a0a0f;
+}
+
+[data-theme="dark"] {
+  --bg:           #0a0a0f;
+  --bg2:          #0f0f18;
+  --card:         #13131f;
+  --text:         #f0eee8;
+  --text-strong:  #ffffff;
+  --muted:        #888;
+  --border:       rgba(255,255,255,0.07);
+  --text2:        #888;
+}
+
+[data-theme="light"] {
+  --bg:           #f1f5f9;
+  --bg2:          #ffffff;
+  --card:         #ffffff;
+  --text:         #0f172a;
+  --text-strong:  #020617;
+  --muted:        #64748b;
+  --border:       rgba(15,23,42,0.11);
+  --text2:        #475569;
+}
+
+/* ============================================================
+   2. RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+body {
+  background:  var(--bg);
+  color:       var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  transition:  background .4s, color .4s;
+  width: 100%;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================================================
+   3. LAYOUT HELPERS
+   ============================================================ */
+.freelance-page .wrap    { width: min(1200px, 92%); margin: auto; }
+.freelance-page .section { padding: 96px 0; }
+
+@media (max-width: 768px) {
+  .freelance-page .section { padding: 16px 0; }
+  .freelance-page .wrap {
+    padding: 16px 5%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
+@media (max-width: 640px) {
+  .freelance-page .wrap { width: min(1200px, 88%); }
+}
+@media (max-width: 360px) {
+  .freelance-page .wrap { width: min(1200px, 90%); }
+}
+
+/* ============================================================
+   4. SCROLL REVEAL
+   ============================================================ */
+.freelance-page .reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.freelance-page .reveal.active {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================
+   5. TYPOGRAPHY HELPERS
+   ============================================================ */
+.freelance-page .sec-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 14px;
+}
+[data-theme="light"] .freelance-page .sec-eyebrow {
+  color: var(--text-strong);
+}
+.freelance-page .sec-eyebrow span {
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background: var(--green);
+}
+
+.freelance-page .sec-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+.freelance-page .sec-heading em {
+  font-style: normal;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: var(--accent2);
+}
+
+.freelance-page .centered { text-align: center; }
+
+/* ============================================================
+   6. BUTTONS
+   ============================================================ */
+.freelance-page .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green);
+  color: var(--dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 4px;
+  border: none;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+.freelance-page .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  opacity: 0.9;
+}
+@media (max-width: 768px) {
+  .freelance-page .btn-primary {
+    padding: 12px 20px;
+    font-size: 0.8rem;
+  }
+}
+@media (max-width: 1024px) {
+  .freelance-page .btn-primary {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* ============================================================
+   7. PAGE HERO
+   ============================================================ */
+.freelance-page .page-hero {
+  padding-top: 50px;
+  padding-bottom: 80px;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+.freelance-page .hero-inner {
+  position: relative;
+  z-index: 1;
+}
+.freelance-page .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 20px;
+}
+.freelance-page .hero-eyebrow span {
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: var(--green);
+}
+.freelance-page .page-hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.freelance-page .page-hero h1 em {
+  font-style: normal;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: var(--accent2);
+}
+.freelance-page .page-hero-sub {
+  font-size: 1.05rem;
+  color: var(--text2);
+  max-width: 580px;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+
+/* [style*="margin-bottom:48px"] section headers used throughout the page */
+[style*="margin-bottom:48px"],
+[style*="margin-bottom: 48px"] {
+  margin-bottom: 48px;
+}
+
+@media (max-width: 768px) {
+  .freelance-page .page-hero {
+    padding-top: 155px !important;
+    padding-bottom: 24px !important;
+  }
+  .freelance-page .page-hero h1 {
+    font-size: clamp(2.5rem, 10vw, 3.5rem) !important;
+    line-height: 1.1;
+  }
+  .freelance-page .page-hero-sub {
+    font-size: 0.95rem;
+    padding: 0 10px;
+  }
+  [style*="margin-bottom:48px"],
+  [style*="margin-bottom: 48px"] {
+    margin-bottom: 12px !important;
+  }
+  .freelance-page .overview-content {
+    text-align: center;
+    padding: 0 10px;
+  }
+  .freelance-page .overview-content .sec-eyebrow {
+    justify-content: center;
+  }
+}
+
+/* ============================================================
+   8. MARQUEE
+   ============================================================ */
+.freelance-page .marquee-strip {
+  background: var(--accent2);
+  padding: 16px 0;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  white-space: nowrap;
+}
+.freelance-page .marquee-strip:hover .marquee-track {
+  animation-play-state: paused;
+}
+.freelance-page .marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  white-space: nowrap;
+  width: max-content;
+  will-change: transform;
+  animation: marquee 25s linear infinite;
+}
+.freelance-page .marquee-track span {
+  font-family: var(--font-head);
+  font-size: 1rem;
+  letter-spacing: 3px;
+  color: #0a0a0f;
+  position: relative;
+  flex-shrink: 0;
+  display: inline-block;
+}
+/* Solid black dot centred in the gap between items */
+.freelance-page .marquee-track span + span::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  background: #0a0a0f;
+  border-radius: 50%;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (max-width: 768px) {
+  .freelance-page .marquee-track {
+    gap: 35px;
+    animation-duration: 22s;
+  }
+  .freelance-page .marquee-track span {
+    font-size: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .freelance-page .marquee-strip { width: 100%; overflow: hidden; }
+  .freelance-page .marquee-track {
+    gap: 35px;
+    animation-duration: 18s;
+  }
+  .freelance-page .marquee-track span {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
+
+/* ============================================================
+   9. OVERVIEW SPLIT (How It Works)
+   ============================================================ */
+.freelance-page .overview-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .freelance-page .overview-split {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.freelance-page .overview-img-wrap { position: relative; }
+
+.freelance-page .overview-img-main {
+  width: 100%;
+  height: 460px;
+  object-fit: contain;
+  border-radius: 4px;
+  display: block;
+}
+
+.freelance-page .img-badge {
+  position: absolute;
+  bottom: -24px;
+  right: 2px;
+  width: 110px;
+  height: 110px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.freelance-page .img-badge strong {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: var(--dark);
+  line-height: 1;
+}
+.freelance-page .img-badge span {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--dark);
+}
+@media (max-width: 560px) {
+  .freelance-page .img-badge {
+    width: 80px;
+    height: 80px;
+    bottom: -16px;
+    right: -10px;
+  }
+  .freelance-page .img-badge strong { font-size: 1.4rem; }
+}
+
+.freelance-page .overview-content p {
+  font-size: 0.97rem;
+  color: var(--text2);
+  line-height: 1.78;
+  margin-bottom: 20px;
+}
+
+/* ============================================================
+   10. DESIGN GRID (Who We're Looking For)
+   ============================================================ */
+.freelance-page .design-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border);
+}
+@media (max-width: 900px) {
+  .freelance-page .design-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    background: transparent;
+    padding-bottom: 12px;
+  }
+  .freelance-page .design-grid::-webkit-scrollbar { display: none; }
+  .freelance-page .design-card {
+    flex: 0 0 45%;
+    scroll-snap-align: center;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+}
+@media (max-width: 600px) {
+  .freelance-page .design-card { flex: 0 0 85%; }
+}
+
+.freelance-page .design-card {
+  background: var(--card);
+  padding: 40px 30px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.freelance-page .design-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+.freelance-page .design-card:hover::after { transform: scaleX(1); }
+
+.freelance-page .design-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(168, 232, 50, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--green);
+  margin-bottom: 20px;
+}
+.freelance-page .design-card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.freelance-page .design-card p {
+  font-size: 0.84rem;
+  color: var(--text2);
+  line-height: 1.6;
+}
+@media (max-width: 560px) {
+  .freelance-page .design-card { padding: 28px 20px !important; }
+}
+
+/* ============================================================
+   11. BENEFITS GRID
+   ============================================================ */
+.freelance-page .benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+.freelance-page .benefit-card {
+  padding: 32px 28px;
+  background: var(--bg2);
+  border-radius: 8px;
+  border-top: 3px solid var(--green);
+}
+@media (max-width: 768px) {
+  .freelance-page .benefits-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px !important;
+    padding-bottom: 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .freelance-page .benefits-grid::-webkit-scrollbar { display: none; }
+  .freelance-page .benefit-card {
+    flex: 0 0 85% !important;
+    width: 85% !important;
+    scroll-snap-align: center;
+  }
+}
+
+/* ============================================================
+   12. CONTACT BAND
+   ============================================================ */
+.freelance-page .contact-band {
+  padding: 20px;
+  text-align: center;
+}
+.freelance-page .contact-band h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 50px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--dark);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.freelance-page .contact-band h2 em {
+  font-style: normal;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: var(--accent2);
+}
+.freelance-page .contact-band p {
+  font-size: 1rem;
+  color: rgba(10, 10, 15, 0.6);
+  margin-bottom: 36px;
+}
+.freelance-page .contact-band .btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--dark);
+  color: var(--green);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  border-radius: 4px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.freelance-page .contact-band .btn-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark theme uses the neutral text tones instead of near-black */
+[data-theme="dark"] .freelance-page .contact-band h2 {
+  color: var(--text-strong) !important;
+}
+[data-theme="dark"] .freelance-page .contact-band p {
+  color: var(--muted) !important;
+}
+[data-theme="dark"] .freelance-page .contact-band .btn-dark {
+  background: var(--text-strong) !important;
+  color: #0a0a0f !important;
+}
+[data-theme="dark"] .freelance-page .contact-band .btn-dark:hover {
+  background: var(--accent) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(168, 232, 50, 0.3) !important;
+}
+
+@media (max-width: 640px) {
+  .freelance-page .contact-band {
+    padding: 0 20px 40px !important;
+  }
+  .freelance-page .contact-band h2 {
+    font-size: clamp(2.2rem, 8vw, 2.8rem) !important;
+    word-break: break-word !important;
+    line-height: 1.1 !important;
+    margin-bottom: 16px !important;
+  }
+  .freelance-page .contact-band p {
+    font-size: 0.95rem !important;
+    margin-bottom: 24px !important;
+    padding: 0 10px !important;
+  }
+  .freelance-page .contact-band .btn-dark {
+    width: auto !important;
+    padding: 14px 32px !important;
+  }
+}
