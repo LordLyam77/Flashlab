@@ -1,0 +1,662 @@
+/* ============================================================
+   HR POLICY PAGE — STANDALONE STYLESHEET
+   Extracted from global.css + services/service-category.css
+   so this page renders identically in another project.
+   Rule order below mirrors the original load order
+   (global.css first, then service-category.css) so the
+   cascade resolves the same way it does on the live site.
+   ============================================================ */
+
+/* Fonts + icon font used by this page (loaded via <link> on the
+   live site; @import here so the file is self-contained). */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css');
+
+/* ============================================================
+   FROM global.css
+   ============================================================ */
+
+/* 1. TOKENS */
+:root {
+  --accent:       #a8e832;
+  --accent2:      #F56D43;
+  --accent3:      #dc2626;
+  --font-head:    'Bebas Neue', sans-serif;
+  --font-body:    'Outfit', sans-serif;
+  --font-italic:  'Outfit', sans-serif;
+  --radius:       16px;
+  --radius-lg:    28px;
+
+  --green:      #a8e832;
+  --orange:     #F56D43;
+  --dark:       #0a0a0f;
+  --white:      #ffffff;
+  --navy:       #11222a;
+  --navy-deep:  #0c1a20;
+}
+
+[data-theme="dark"] {
+  --bg:           #0a0a0f;
+  --bg2:          #0f0f18;
+  --bg3:          #13131f;
+  --card:         #13131f;
+  --card2:        #1a1a2e;
+  --text:         #f0eee8;
+  --text-strong:  #ffffff;
+  --muted:        #888;
+  --muted2:       #555;
+  --border:       rgba(255,255,255,0.07);
+  --shadow:       rgba(0,0,0,0.4);
+  --input-bg:     rgba(255,255,255,0.04);
+  --text2:    #888;
+  --text3:    #555;
+  --card-bg:  #13131f;
+}
+
+[data-theme="light"] {
+  --bg:           #f1f5f9;
+  --bg2:          #ffffff;
+  --bg3:          #e2e8f0;
+  --card:         #ffffff;
+  --card2:        #f8fafc;
+  --text:         #0f172a;
+  --text-strong:  #020617;
+  --muted:        #64748b;
+  --muted2:       #94a3b8;
+  --border:       rgba(15,23,42,0.11);
+  --shadow:       rgba(15,23,42,0.09);
+  --input-bg:     rgba(15,23,42,0.04);
+  --text2:    #475569;
+  --text3:    #94a3b8;
+  --card-bg:  #ffffff;
+}
+
+/* 2. RESET & BASE */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html { scroll-behavior: smooth; }
+body {
+  background:  var(--bg);
+  color:       var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  overflow-x:  hidden;
+  transition:  background .4s, color .4s;
+  width: 100%;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* 3. LAYOUT HELPERS */
+.hr-policy-page .wrap    { width: min(1200px, 92%); margin: auto; }
+.hr-policy-page .section { padding: 70px 0; }
+
+/* Standard hero override (pages that use .page-hero) */
+@media (max-width: 768px) {
+  .hr-policy-page .page-hero {
+    padding-top: 145px;
+  }
+  .hr-policy-page .page-hero h1 {
+    font-size: clamp(2.4rem, 9vw, 5rem) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hr-policy-page .page-hero {
+    padding-top: 130px;
+  }
+  .hr-policy-page .page-hero h1 {
+    font-size: clamp(2rem, 11vw, 3.2rem) !important;
+  }
+}
+
+/* Section / wrap tightening on small screens */
+@media (max-width: 640px) {
+  .hr-policy-page .wrap    { width: min(1200px, 88%); }
+  .hr-policy-page .section { padding: 50px 0; }
+}
+
+@media (max-width: 360px) {
+  .hr-policy-page .wrap    { width: min(1200px, 90%); }
+}
+
+/* 11. TYPOGRAPHY HELPERS */
+.hr-policy-page .sec-eyebrow {
+  display:        inline-flex;
+  align-items:    center;
+  gap:            6px;
+  font-size:      .78rem;
+  font-weight:    700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color:          var(--accent);
+  margin-bottom:  14px;
+}
+[data-theme="light"] .hr-policy-page .sec-eyebrow {
+  color: var(--text-strong);
+}
+.hr-policy-page .sec-heading {
+  font-family:   var(--font-head);
+  font-size:     clamp(2.2rem, 6vw, 5rem);
+  line-height:   1.06;
+  color:         var(--text-strong);
+  margin-bottom: 16px;
+}
+.hr-policy-page .sec-heading em {
+  font-style:  normal;
+  font-family: 'Outfit', sans-serif;
+  color:       var(--accent2);
+  font-weight: 700;
+}
+
+/* 13. SCROLL REVEAL */
+.hr-policy-page .reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.hr-policy-page .reveal-left {
+  opacity: 0;
+  transform: translateX(-36px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.hr-policy-page .reveal-right {
+  opacity: 0;
+  transform: translateX(36px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.hr-policy-page .reveal.active,
+.hr-policy-page .reveal-left.active,
+.hr-policy-page .reveal-right.active {
+  opacity: 1;
+  transform: none;
+}
+
+/* 16. MARQUEE (base — overridden/extended below by service-category rules) */
+.hr-policy-page .marquee-strip {
+  background: var(--accent2);
+  overflow:   hidden;
+  padding:    16px 0;
+}
+.hr-policy-page .marquee-track {
+  display:        flex;
+  align-items:    center;
+  gap:            36px;
+  white-space:    nowrap;
+  width:          max-content;
+  will-change:    transform;
+  animation:      ticker 40s linear infinite;
+}
+.hr-policy-page .marquee-strip:hover .marquee-track {
+  animation-play-state: paused;
+}
+.hr-policy-page .marquee-track span {
+  font-family:    var(--font-head);
+  font-size:      1rem;
+  letter-spacing: 3px;
+  color:          #0a0a0f;
+  position:       relative;
+}
+/* Solid black dot absolutely centred in the gap between items */
+.hr-policy-page .marquee-track span + span::before {
+  content:       '';
+  position:      absolute;
+  left:          -24px;
+  top:           50%;
+  transform:     translate(-50%, -50%);
+  width:         6px;
+  height:        6px;
+  background:    #0a0a0f;
+  border-radius: 50%;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(var(--tw, -50%)); }
+}
+
+/* Prevent horizontal overflow on mobile */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  section,
+.hr-policy-page .wrap {
+    padding: 16px 5%;
+  }
+}
+
+/* === CONTACT BAND DARK THEME FIX === */
+[data-theme="dark"] .hr-policy-page .contact-band h2 {
+  color: var(--text-strong) !important;
+}
+[data-theme="dark"] .hr-policy-page .contact-band p {
+  color: var(--muted) !important;
+}
+[data-theme="dark"] .hr-policy-page .contact-band .btn-dark {
+  background: var(--text-strong) !important;
+  color: #0a0a0f !important;
+}
+[data-theme="dark"] .hr-policy-page .contact-band .btn-dark:hover {
+  background: var(--accent) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(168, 232, 50, 0.3) !important;
+}
+/* === CONTACT BAND MOBILE FIX (GLOBAL) === */
+@media (max-width: 640px) {
+  .hr-policy-page .contact-band {
+    padding: 0 20px 40px !important;
+  }
+  .hr-policy-page .contact-band h2 {
+    font-size: clamp(2.2rem, 8vw, 2.8rem) !important;
+    word-break: break-word !important;
+    line-height: 1.1 !important;
+    margin-bottom: 16px !important;
+  }
+  .hr-policy-page .contact-band p {
+    font-size: 0.95rem !important;
+    margin-bottom: 24px !important;
+    padding: 0 10px !important;
+  }
+  .hr-policy-page .contact-band .btn-dark {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+
+/* ============================================================
+   FROM services/service-category.css
+   (loaded after global.css on the live site — these rules win
+   on any overlapping property)
+   ============================================================ */
+
+/* PAGE HERO */
+.hr-policy-page .page-hero {
+  padding-top: 50px;
+  padding-bottom: 80px;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.hr-policy-page .hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hr-policy-page .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 20px;
+}
+
+.hr-policy-page .hero-eyebrow span {
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: var(--green);
+}
+
+.hr-policy-page .page-hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.hr-policy-page .page-hero h1 em {
+  font-style: normal;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: var(--accent2);
+}
+
+.hr-policy-page .page-hero-sub {
+  font-size: 1.05rem;
+  color: var(--text2);
+  max-width: 580px;
+  line-height: 1.7;
+  margin-top: 20px;
+}
+
+/* SECTION BASE */
+.hr-policy-page .section {
+  padding: 96px 0;
+}
+
+.hr-policy-page .section-alt {
+  background: var(--bg2);
+}
+
+.hr-policy-page .sec-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 14px;
+}
+
+.hr-policy-page .sec-eyebrow span {
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background: var(--green);
+}
+
+.hr-policy-page .sec-heading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text);
+  line-height: 1.05;
+}
+
+.hr-policy-page .sec-heading em {
+  font-style: normal;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: var(--accent2);
+}
+
+.hr-policy-page .centered {
+  text-align: center;
+}
+
+/* POLICIES GRID (design-card) */
+.hr-policy-page .design-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--border);
+}
+
+@media (max-width: 900px) {
+  .hr-policy-page .design-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    gap: 16px;
+    background: transparent;
+    padding-bottom: 12px;
+  }
+  .hr-policy-page .design-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .hr-policy-page .design-card {
+    flex: 0 0 45%;
+    scroll-snap-align: center;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 600px) {
+  .hr-policy-page .design-card {
+    flex: 0 0 85%;
+  }
+}
+
+.hr-policy-page .design-card {
+  background: var(--card);
+  padding: 40px 30px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+
+.hr-policy-page .design-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+
+.hr-policy-page .design-card:hover::after {
+  transform: scaleX(1);
+}
+
+.hr-policy-page .design-card-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(168, 232, 50, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--green);
+  margin-bottom: 20px;
+}
+
+.hr-policy-page .design-card h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.hr-policy-page .design-card p {
+  font-size: 0.84rem;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+/* CONTACT BAND */
+.hr-policy-page .contact-band {
+  padding: 20px;
+  text-align: center;
+}
+
+.hr-policy-page .contact-band h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 50px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--dark);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.hr-policy-page .contact-band h2 em {
+  font-style: normal;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: var(--accent2);
+}
+
+.hr-policy-page .contact-band p {
+  font-size: 1rem;
+  color: rgba(10, 10, 15, 0.6);
+  margin-bottom: 36px;
+}
+
+.hr-policy-page .contact-band .btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--dark);
+  color: var(--green);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 16px 32px;
+  border-radius: 4px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hr-policy-page .contact-band .btn-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .hr-policy-page .page-hero {
+    padding-top: 155px !important;
+    padding-bottom: 24px !important;
+  }
+  .hr-policy-page .section {
+    padding: 16px 0;
+  }
+  [style*="margin-bottom:48px"],
+  [style*="margin-bottom: 48px"] {
+    margin-bottom: 12px !important;
+  }
+  .hr-policy-page .page-hero h1 {
+    font-size: clamp(2.5rem, 10vw, 3.5rem) !important;
+    line-height: 1.1;
+  }
+  .hr-policy-page .page-hero-sub {
+    font-size: 0.95rem;
+    padding: 0 10px;
+  }
+}
+
+/* === CONTACT BAND MOBILE FIX === */
+@media (max-width: 640px) {
+  .hr-policy-page .contact-band {
+    padding: 0 20px 40px !important;
+  }
+  .hr-policy-page .contact-band h2 {
+    font-size: clamp(2.2rem, 8vw, 2.8rem) !important;
+    word-break: break-word !important;
+    line-height: 1.1 !important;
+    margin-bottom: 16px !important;
+  }
+  .hr-policy-page .contact-band p {
+    font-size: 0.95rem !important;
+    margin-bottom: 24px !important;
+    padding: 0 10px !important;
+  }
+  .hr-policy-page .contact-band .btn-dark {
+    width: auto !important;
+    padding: 14px 32px !important;
+  }
+}
+
+/* === BENEFITS GRID === */
+.hr-policy-page .benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+}
+.hr-policy-page .benefit-card {
+  padding: 32px 28px;
+  background: var(--bg2);
+  border-radius: 8px;
+  border-top: 3px solid var(--green);
+}
+
+@media (max-width: 768px) {
+  .hr-policy-page .benefits-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 16px !important;
+    padding-bottom: 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .hr-policy-page .benefits-grid::-webkit-scrollbar { display: none; }
+  .hr-policy-page .benefit-card {
+    flex: 0 0 85% !important;
+    width: 85% !important;
+    scroll-snap-align: center;
+  }
+}
+
+/* =========================
+   MARQUEE (overrides base rules above: gap + animation)
+========================= */
+
+.hr-policy-page .marquee-strip {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  white-space: nowrap;
+}
+
+.hr-policy-page .marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 50px;
+  animation: marquee 25s linear infinite;
+}
+
+.hr-policy-page .marquee-track span {
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .hr-policy-page .marquee-track {
+    gap: 35px;
+    animation-duration: 22s;
+  }
+
+  .hr-policy-page .marquee-track span {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hr-policy-page .marquee-strip {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .hr-policy-page .marquee-track {
+    gap: 35px;
+    animation-duration: 18s;
+  }
+
+  .hr-policy-page .marquee-track span {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+}
