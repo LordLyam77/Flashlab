@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import "./Freelance.css";
 
 const ROLES = [
@@ -178,9 +179,9 @@ export default function Freelance() {
               </h2>
               <p>We work with a growing network of talented freelancers who bring specialised skills to specific projects. Whether it's a one-time branding job or an ongoing content partnership, you'll collaborate directly with our creative team on real client work.</p>
               <p>No long-term lock-ins. No office commute. Just great work, fair pay, and the freedom to build your own schedule around projects that excite you.</p>
-              <a href="connect.html" className="btn-primary">
+              <Link to="/connect" className="btn-primary">
                 Get In Touch <i className="ri-arrow-right-up-line"></i>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -232,9 +233,9 @@ export default function Freelance() {
       <div className="contact-band">
         <h2>Ready to <em>Collaborate?</em></h2>
         <p>Send us your portfolio and tell us what you do best. We'll match you with projects that fit your skills.</p>
-        <a href="connect.html" className="btn-dark">
+        <Link to="/connect" className="btn-dark">
           Get In Touch <i className="ri-arrow-right-up-line"></i>
-        </a>
+        </Link>
       </div>
     </div>
   );

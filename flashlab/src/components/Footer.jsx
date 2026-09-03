@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 export default function Footer() {
@@ -81,23 +82,23 @@ export default function Footer() {
                 <a href="about.html"><i className="ri-arrow-right-s-line"></i>About</a>
               </li>
               <li>
-                <a href="services.html"><i className="ri-arrow-right-s-line"></i>Services</a>
+                <Link to="/services"><i className="ri-arrow-right-s-line"></i>Services</Link>
               </li>
               <li>
                 <a href="portfolio.html"><i className="ri-arrow-right-s-line"></i>Portfolio</a>
               </li>
               <li>
-                <a href="clients.html"><i className="ri-arrow-right-s-line"></i>Clients</a>
+                <Link to="/clients"><i className="ri-arrow-right-s-line"></i>Clients</Link>
               </li>
               {/* <li><a href="case-studies.html"><i className="ri-arrow-right-s-line"></i>Case Studies</a></li> */}
               <li>
-                <a href="team.html"><i className="ri-arrow-right-s-line"></i>Teams</a>
+                <Link to="/team"><i className="ri-arrow-right-s-line"></i>Teams</Link>
               </li>
               <li>
                 <a href="career.html"><i className="ri-arrow-right-s-line"></i>Career</a>
               </li>
               <li>
-                <a href="connect.html"><i className="ri-arrow-right-s-line"></i>Connect</a>
+                <Link to="/connect"><i className="ri-arrow-right-s-line"></i>Connect</Link>
               </li>
             </ul>
           </div>
@@ -106,25 +107,25 @@ export default function Footer() {
             <h4 className="footer-head">Services</h4>
             <ul className="footer-list">
               <li>
-                <a href="html/services/outdoor-print-ads.html"><i className="ri-arrow-right-s-line"></i>Outdoor &amp; Print</a>
+                <Link to="/services/outdoor-print-ads"><i className="ri-arrow-right-s-line"></i>Outdoor &amp; Print</Link>
               </li>
               <li>
-                <a href="html/services/digital-advertising.html"><i className="ri-arrow-right-s-line"></i>Digital Advertising</a>
+                <Link to="/services/digital-advertising"><i className="ri-arrow-right-s-line"></i>Digital Advertising</Link>
               </li>
               <li>
                 <a href="html/services/seo-sem-marketing.html"><i className="ri-arrow-right-s-line"></i>SEO / SEM</a>
               </li>
               <li>
-                <a href="html/services/social-media-management.html"><i className="ri-arrow-right-s-line"></i>Social Media</a>
+                <Link to="/services/social-media-management"><i className="ri-arrow-right-s-line"></i>Social Media</Link>
               </li>
               <li>
-                <a href="html/services/product-design-strategies.html"><i className="ri-arrow-right-s-line"></i>Product Design</a>
+                <Link to="/services/product-design-strategies"><i className="ri-arrow-right-s-line"></i>Product Design</Link>
               </li>
               <li>
-                <a href="html/services/web-app-development.html"><i className="ri-arrow-right-s-line"></i>Web &amp; App Dev</a>
+                <Link to="/services/web-app-development"><i className="ri-arrow-right-s-line"></i>Web &amp; App Dev</Link>
               </li>
               <li>
-                <a href="html/services/ecommerce.html"><i className="ri-arrow-right-s-line"></i>E-Commerce</a>
+                <Link to="/services/ecommerce"><i className="ri-arrow-right-s-line"></i>E-Commerce</Link>
               </li>
             </ul>
           </div>
@@ -223,9 +224,9 @@ export default function Footer() {
                 <i className="ri-time-fill"></i>
                 <span>Mon &ndash; Sat: 9am &ndash; 6pm IST</span>
               </p>
-              <a href="connect.html" className="footer-cta">
+              <Link to="/connect" className="footer-cta">
                 Start a Project <i className="ri-arrow-right-line"></i>
-              </a>
+              </Link>
             </div>
           </div>
         </div>

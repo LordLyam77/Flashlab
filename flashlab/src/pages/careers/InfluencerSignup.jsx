@@ -334,7 +334,7 @@ export default function InfluencerSignup() {
         }}
       >
         <div className="modal-box" role="dialog" aria-modal="true" aria-labelledby="signupModalTitle">
-          <button className="modal-close" id="signupModalClose" aria-label="Close" onClick={closeModal}>
+          <button type="button" className="modal-close" id="signupModalClose" aria-label="Close" onClick={closeModal}>
             &times;
           </button>
 

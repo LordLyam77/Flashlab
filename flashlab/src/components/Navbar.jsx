@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
 
 export default function Navbar() {
+  const { pathname } = useLocation();
+  const isActive = (path) =>
+    path === "/" ? pathname === "/" : pathname === path || pathname.startsWith(path + "/");
   const [theme, setTheme] = useState("dark");
   const [scrolled, setScrolled] = useState(false);
   const [openDesktopMenu, setOpenDesktopMenu] = useState(null);
@@ -99,59 +102,59 @@ export default function Navbar() {
         <div className="nav-wrap">
           <ul className="nav-links" id="navLinks">
             <li>
-              <a href="index.html" className="nav-active">Home</a>
+              <Link to="/" className={isActive("/") ? "nav-active" : undefined}>Home</Link>
             </li>
             <li>
-              <a href="about.html">About Agency</a>
+              <Link to="/about" className={isActive("/about") ? "nav-active" : undefined}>About Agency</Link>
             </li>
             <li
               className={openDesktopMenu === "portfolio" ? "open" : undefined}
               onMouseEnter={() => handleDesktopEnter("portfolio")}
               onMouseLeave={handleDesktopLeave}
             >
-              <a href="portfolio.html">Portfolio</a>
+              <Link to="/portfolio" className={isActive("/portfolio") ? "nav-active" : undefined}>Portfolio</Link>
               <ul onMouseEnter={() => clearTimeout(hideTimerRef.current)} onMouseLeave={handleDesktopLeave}>
                 <li>
-                  <a href="portfolio.html#port-works"><i className="ri-star-line"></i>Best Work</a>
+                  <Link to="/portfolio#port-works"><i className="ri-star-line"></i>Best Work</Link>
                 </li>
                 <li>
-                  <a href="portfolio.html#port-founders"><i className="ri-time-line"></i>Our Journey</a>
+                  <Link to="/portfolio#port-founders"><i className="ri-time-line"></i>Our Journey</Link>
                 </li>
                 <li>
-                  <a href="portfolio.html#port-creative-portfolio"><i className="ri-gallery-line"></i>Our Creative Portfolio</a>
+                  <Link to="/portfolio#port-creative-portfolio"><i className="ri-gallery-line"></i>Our Creative Portfolio</Link>
                 </li>
               </ul>
             </li>
             <li>
-              <a href="team.html">Team</a>
+              <Link to="/team" className={isActive("/team") ? "nav-active" : undefined}>Team</Link>
             </li>
             <li
               className={openDesktopMenu === "services" ? "open" : undefined}
               onMouseEnter={() => handleDesktopEnter("services")}
               onMouseLeave={handleDesktopLeave}
             >
-              <a href="services.html">Services</a>
+              <Link to="/services" className={isActive("/services") ? "nav-active" : undefined}>Services</Link>
               <ul onMouseEnter={() => clearTimeout(hideTimerRef.current)} onMouseLeave={handleDesktopLeave}>
                 <li>
-                  <a href="html/services/digital-advertising.html"><i className="ri-megaphone-line"></i>Digital Advertising</a>
+                  <Link to="/services/digital-advertising" className={isActive("/services/digital-advertising") ? "nav-active" : undefined}><i className="ri-megaphone-line"></i>Digital Advertising</Link>
                 </li>
                 <li>
-                  <a href="html/services/seo-sem-marketing.html"><i className="ri-search-line"></i>SEO / SEM Marketing</a>
+                  <Link to="/services/seo-sem-marketing" className={isActive("/services/seo-sem-marketing") ? "nav-active" : undefined}><i className="ri-search-line"></i>SEO / SEM Marketing</Link>
                 </li>
                 <li>
-                  <a href="html/services/social-media-management.html"><i className="ri-instagram-line"></i>Social Media Management</a>
+                  <Link to="/services/social-media-management" className={isActive("/services/social-media-management") ? "nav-active" : undefined}><i className="ri-instagram-line"></i>Social Media Management</Link>
                 </li>
                 <li>
-                  <a href="html/services/product-design-strategies.html"><i className="ri-pen-nib-line"></i>Product Design &amp; Strategies</a>
+                  <Link to="/services/product-design-strategies" className={isActive("/services/product-design-strategies") ? "nav-active" : undefined}><i className="ri-pen-nib-line"></i>Product Design &amp; Strategies</Link>
                 </li>
                 <li>
-                  <a href="html/services/web-app-development.html"><i className="ri-code-s-slash-line"></i>Web &amp; App Development</a>
+                  <Link to="/services/web-app-development" className={isActive("/services/web-app-development") ? "nav-active" : undefined}><i className="ri-code-s-slash-line"></i>Web &amp; App Development</Link>
                 </li>
                 <li>
-                  <a href="html/services/outdoor-print-ads.html"><i className="ri-image-line"></i>Outdoor &amp; Print Ads</a>
+                  <Link to="/services/outdoor-print-ads" className={isActive("/services/outdoor-print-ads") ? "nav-active" : undefined}><i className="ri-image-line"></i>Outdoor &amp; Print Ads</Link>
                 </li>
                 <li>
-                  <a href="html/services/ecommerce.html"><i className="ri-shopping-cart-line"></i>E-Commerce</a>
+                  <Link to="/services/ecommerce" className={isActive("/services/ecommerce") ? "nav-active" : undefined}><i className="ri-shopping-cart-line"></i>E-Commerce</Link>
                 </li>
                 <li>
                   <a href="html/services/trademark-registration.html"><i className="ri-shield-check-line"></i>Trademark Registration</a>
@@ -171,7 +174,7 @@ export default function Navbar() {
               </ul>
             </li>
             <li>
-              <a href="clients.html">Clients</a>
+              <Link to="/clients" className={isActive("/clients") ? "nav-active" : undefined}>Clients</Link>
             </li>
             {/* <li><a href="case-studies.html">Case Studies</a></li> */}
             <li
@@ -179,33 +182,33 @@ export default function Navbar() {
               onMouseEnter={() => handleDesktopEnter("careers")}
               onMouseLeave={handleDesktopLeave}
             >
-              <Link to="/careers">Careers</Link>
+              <Link to="/careers" className={isActive("/careers") ? "nav-active" : undefined}>Careers</Link>
               <ul onMouseEnter={() => clearTimeout(hideTimerRef.current)} onMouseLeave={handleDesktopLeave}>
                 <li>
-                  <Link to="/careers/internship"><i className="ri-user-add-line"></i>Internship</Link>
+                  <Link to="/careers/internship" className={isActive("/careers/internship") ? "nav-active" : undefined}><i className="ri-user-add-line"></i>Internship</Link>
                 </li>
                 <li>
-                  <Link to="/careers/join-fulltime"><i className="ri-briefcase-4-line"></i>Join Full Time</Link>
+                  <Link to="/careers/join-fulltime" className={isActive("/careers/join-fulltime") ? "nav-active" : undefined}><i className="ri-briefcase-4-line"></i>Join Full Time</Link>
                 </li>
                 <li>
-                  <Link to="/careers/freelance"><i className="ri-computer-line"></i>Freelance</Link>
+                  <Link to="/careers/freelance" className={isActive("/careers/freelance") ? "nav-active" : undefined}><i className="ri-computer-line"></i>Freelance</Link>
                 </li>
                 <li>
-                  <Link to="/careers/influencer-signup"><i className="ri-star-line"></i>Influencer Sign Up</Link>
+                  <Link to="/careers/influencer-signup" className={isActive("/careers/influencer-signup") ? "nav-active" : undefined}><i className="ri-star-line"></i>Influencer Sign Up</Link>
                 </li>
                 <li>
-                  <Link to="/careers/hr-policy"><i className="ri-file-list-3-line"></i>HR Policy</Link>
+                  <Link to="/careers/hr-policy" className={isActive("/careers/hr-policy") ? "nav-active" : undefined}><i className="ri-file-list-3-line"></i>HR Policy</Link>
                 </li>
               </ul>
             </li>
             <li>
-              <a href="connect.html">Connect</a>
+              <Link to="/connect" className={isActive("/connect") ? "nav-active" : undefined}>Connect</Link>
             </li>
           </ul>
           <div className="nav-controls">
-            <a href="connect.html" className="nav-cta">
+            <Link to="/connect" className="nav-cta">
               Start a Project <i className="ri-arrow-right-up-line"></i>
-            </a>
+            </Link>
             <button
               type="button"
               className="theme-toggle"
@@ -238,14 +241,14 @@ export default function Navbar() {
         </button>
         <ul className="mob-links">
           <li>
-            <a href="index.html" className="mob-active" onClick={closeMobileMenu}>Home</a>
+            <Link to="/" className={isActive("/") ? "nav-active" : undefined} onClick={closeMobileMenu}>Home</Link>
           </li>
           <li>
-            <a href="about.html" onClick={closeMobileMenu}>About Agency</a>
+            <Link to="/about" className={isActive("/about") ? "nav-active" : undefined} onClick={closeMobileMenu}>About Agency</Link>
           </li>
           <li>
             <button
-              className={`mob-parent-btn${openMobSection === "mob-sub-portfolio" ? " open" : ""}`}
+              className={`mob-parent-btn${openMobSection === "mob-sub-portfolio" ? " open" : ""}${isActive("/portfolio") ? " nav-parent-active" : ""}`}
               data-target="mob-sub-portfolio"
               onClick={() => toggleMobSection("mob-sub-portfolio")}
             >
@@ -253,23 +256,23 @@ export default function Navbar() {
             </button>
             <ul className={`mob-sub${openMobSection === "mob-sub-portfolio" ? " open" : ""}`} id="mob-sub-portfolio">
               <li>
-                <a href="portfolio.html#port-works" onClick={closeMobileMenu}>Best Work</a>
+                <Link to="/portfolio#port-works" onClick={closeMobileMenu}>Best Work</Link>
               </li>
               <li>
-                <a href="portfolio.html#port-founders" onClick={closeMobileMenu}>Our Journey</a>
+                <Link to="/portfolio#port-founders" onClick={closeMobileMenu}>Our Journey</Link>
               </li>
               <li>
-                <a href="portfolio.html#port-creative-portfolio" onClick={closeMobileMenu}>Our Creative Portfolio</a>
+                <Link to="/portfolio#port-creative-portfolio" onClick={closeMobileMenu}>Our Creative Portfolio</Link>
               </li>
             </ul>
           </li>
           {/* <li><a href="case-studies.html">Case Studies</a></li> */}
           <li>
-            <a href="team.html" onClick={closeMobileMenu}>Team</a>
+            <Link to="/team" className={isActive("/team") ? "nav-active" : undefined} onClick={closeMobileMenu}>Team</Link>
           </li>
           <li>
             <button
-              className={`mob-parent-btn${openMobSection === "mob-sub-services" ? " open" : ""}`}
+              className={`mob-parent-btn${openMobSection === "mob-sub-services" ? " open" : ""}${isActive("/services") ? " nav-parent-active" : ""}`}
               data-target="mob-sub-services"
               onClick={() => toggleMobSection("mob-sub-services")}
             >
@@ -277,25 +280,28 @@ export default function Navbar() {
             </button>
             <ul className={`mob-sub${openMobSection === "mob-sub-services" ? " open" : ""}`} id="mob-sub-services">
               <li>
-                <a href="html/services/digital-advertising.html" onClick={closeMobileMenu}>Digital Advertising</a>
+                <Link to="/services" className={isActive("/services") ? "nav-active" : undefined} onClick={closeMobileMenu}>All Services</Link>
               </li>
               <li>
-                <a href="html/services/seo-sem-marketing.html" onClick={closeMobileMenu}>SEO / SEM Marketing</a>
+                <Link to="/services/digital-advertising" className={isActive("/services/digital-advertising") ? "nav-active" : undefined} onClick={closeMobileMenu}>Digital Advertising</Link>
               </li>
               <li>
-                <a href="html/services/social-media-management.html" onClick={closeMobileMenu}>Social Media Management</a>
+                <Link to="/services/seo-sem-marketing" className={isActive("/services/seo-sem-marketing") ? "nav-active" : undefined} onClick={closeMobileMenu}>SEO / SEM Marketing</Link>
               </li>
               <li>
-                <a href="html/services/product-design-strategies.html" onClick={closeMobileMenu}>Product Design &amp; Strategies</a>
+                <Link to="/services/social-media-management" className={isActive("/services/social-media-management") ? "nav-active" : undefined} onClick={closeMobileMenu}>Social Media Management</Link>
               </li>
               <li>
-                <a href="html/services/web-app-development.html" onClick={closeMobileMenu}>Web &amp; App Development</a>
+                <Link to="/services/product-design-strategies" className={isActive("/services/product-design-strategies") ? "nav-active" : undefined} onClick={closeMobileMenu}>Product Design &amp; Strategies</Link>
               </li>
               <li>
-                <a href="html/services/outdoor-print-ads.html" onClick={closeMobileMenu}>Outdoor &amp; Print Ads</a>
+                <Link to="/services/web-app-development" className={isActive("/services/web-app-development") ? "nav-active" : undefined} onClick={closeMobileMenu}>Web &amp; App Development</Link>
               </li>
               <li>
-                <a href="html/services/ecommerce.html" onClick={closeMobileMenu}>E-Commerce</a>
+                <Link to="/services/outdoor-print-ads" className={isActive("/services/outdoor-print-ads") ? "nav-active" : undefined} onClick={closeMobileMenu}>Outdoor &amp; Print Ads</Link>
+              </li>
+              <li>
+                <Link to="/services/ecommerce" className={isActive("/services/ecommerce") ? "nav-active" : undefined} onClick={closeMobileMenu}>E-Commerce</Link>
               </li>
               <li>
                 <a href="html/services/trademark-registration.html" onClick={closeMobileMenu}>Trademark Registration</a>
@@ -315,11 +321,11 @@ export default function Navbar() {
             </ul>
           </li>
           <li>
-            <a href="clients.html" onClick={closeMobileMenu}>Clients</a>
+            <Link to="/clients" className={isActive("/clients") ? "nav-active" : undefined} onClick={closeMobileMenu}>Clients</Link>
           </li>
           <li>
             <button
-              className={`mob-parent-btn${openMobSection === "mob-sub-career" ? " open" : ""}`}
+              className={`mob-parent-btn${openMobSection === "mob-sub-career" ? " open" : ""}${isActive("/careers") ? " nav-parent-active" : ""}`}
               data-target="mob-sub-career"
               onClick={() => toggleMobSection("mob-sub-career")}
             >
@@ -327,30 +333,30 @@ export default function Navbar() {
             </button>
             <ul className={`mob-sub${openMobSection === "mob-sub-career" ? " open" : ""}`} id="mob-sub-career">
               <li>
-                <Link to="/careers/internship" onClick={closeMobileMenu}>Internship</Link>
+                <Link to="/careers/internship" className={isActive("/careers/internship") ? "nav-active" : undefined} onClick={closeMobileMenu}>Internship</Link>
               </li>
               <li>
-                <Link to="/careers/join-fulltime" onClick={closeMobileMenu}>Join Full Time</Link>
+                <Link to="/careers/join-fulltime" className={isActive("/careers/join-fulltime") ? "nav-active" : undefined} onClick={closeMobileMenu}>Join Full Time</Link>
               </li>
               <li>
-                <Link to="/careers/freelance" onClick={closeMobileMenu}>Freelance</Link>
+                <Link to="/careers/freelance" className={isActive("/careers/freelance") ? "nav-active" : undefined} onClick={closeMobileMenu}>Freelance</Link>
               </li>
               <li>
-                <Link to="/careers/influencer-signup" onClick={closeMobileMenu}>Influencer Sign Up</Link>
+                <Link to="/careers/influencer-signup" className={isActive("/careers/influencer-signup") ? "nav-active" : undefined} onClick={closeMobileMenu}>Influencer Sign Up</Link>
               </li>
               <li>
-                <Link to="/careers/hr-policy" onClick={closeMobileMenu}>HR Policy</Link>
+                <Link to="/careers/hr-policy" className={isActive("/careers/hr-policy") ? "nav-active" : undefined} onClick={closeMobileMenu}>HR Policy</Link>
               </li>
             </ul>
           </li>
           <li>
-            <a href="connect.html" onClick={closeMobileMenu}>Connect</a>
+            <Link to="/connect" className={isActive("/connect") ? "nav-active" : undefined} onClick={closeMobileMenu}>Connect</Link>
           </li>
         </ul>
         <div className="mob-cta-wrap">
-          <a href="connect.html" className="mob-cta" onClick={closeMobileMenu}>
+          <Link to="/connect" className="mob-cta" onClick={closeMobileMenu}>
             Start a Project <i className="ri-arrow-right-up-line"></i>
-          </a>
+          </Link>
         </div>
       </div>
     </>

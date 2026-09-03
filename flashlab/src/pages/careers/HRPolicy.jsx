@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import "./HRPolicy.css";
 
 export default function HRPolicy() {
@@ -235,7 +236,7 @@ export default function HRPolicy() {
       <div className="contact-band">
         <h2>Have Questions About <em>Our Policies?</em></h2>
         <p>Reach out to us anytime. We're happy to clarify anything before you join the team.</p>
-        <a href="connect.html" className="btn-dark">Contact Us <i className="ri-arrow-right-up-line"></i></a>
+        <Link to="/connect" className="btn-dark">Contact Us <i className="ri-arrow-right-up-line"></i></Link>
       </div>
     </div>
   );

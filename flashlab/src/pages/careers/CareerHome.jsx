@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "./CareerHome.css";
 
 /* ============================================================
@@ -8,12 +9,12 @@ import "./CareerHome.css";
 const RESUME_MAX_SIZE = 5 * 1024 * 1024;
 
 const LIFE_CELLS = [
-  { src: "images/candid.jpg", alt: "Team candid photos", label: "Team candid photos." },
-  { src: "images/diwali.jpg", alt: "Diwali confab", label: "Diwali confab" },
-  { src: "images/christmas.jpg", alt: "Christmas party", label: "Christmas party" },
-  { src: "images/birthday.jpg", alt: "Client meetings", label: "Birthday " },
-  { src: "images/additional11.jpg", alt: "Creative studio", label: "additional photos " },
-  { src: "images/psbts.jpg", alt: "Workshop event", label: "parashoot bts" },
+  { src: "/images/candid.jpg", alt: "Team candid photos", label: "Team Candid Photos" },
+  { src: "/images/diwali.jpg", alt: "Diwali celebration at the studio", label: "Diwali Confab" },
+  { src: "/images/christmas.jpg", alt: "Christmas party", label: "Christmas Party" },
+  { src: "/images/birthday.jpg", alt: "Team birthday celebration", label: "Birthday Celebrations" },
+  { src: "/images/additional11.jpg", alt: "Inside the Flashlab Creative studio", label: "Studio Life" },
+  { src: "/images/psbts.jpg", alt: "Behind the scenes on a parachute shoot", label: "Parachute Shoot BTS" },
 ];
 
 const PERKS = [
@@ -662,15 +663,16 @@ const POSITIONS = [
    PURE HELPERS (no state needed)
    ============================================================ */
 
-function renderFormField(field) {
+function renderFormField(field, prefix = "") {
   const { name, label, required, type, placeholder, options, defaultOption, id, onChange } = field;
+  const fieldId = id || (prefix ? `${prefix}-${name}` : undefined);
   const labelText = required ? `${label} *` : label;
 
   if (type === "select") {
     return (
       <>
-        <label htmlFor={id}>{labelText}</label>
-        <select name={name} id={id} required={!!required} defaultValue="" onChange={onChange}>
+        <label htmlFor={fieldId}>{labelText}</label>
+        <select name={name} id={fieldId} required={!!required} defaultValue="" onChange={onChange}>
           <option value="">{defaultOption || "Select"}</option>
           {options.map((opt) => {
             const value = typeof opt === "string" ? opt : opt.value;
@@ -689,18 +691,39 @@ function renderFormField(field) {
   if (type === "textarea") {
     return (
       <>
-        <label>{labelText}</label>
-        <textarea name={name} placeholder={placeholder} required={!!required}></textarea>
+        <label htmlFor={fieldId}>{labelText}</label>
+        <textarea id={fieldId} name={name} placeholder={placeholder} required={!!required}></textarea>
       </>
     );
   }
 
   return (
     <>
-      <label>{labelText}</label>
-      <input type={type} name={name} placeholder={placeholder} required={!!required} />
+      <label htmlFor={fieldId}>{labelText}</label>
+      <input id={fieldId} type={type} name={name} placeholder={placeholder} required={!!required} />
     </>
   );
+}
+
+/* Only the fields the applicant actually filled in reach the email. */
+function buildMailBody(intro, pairs, outro) {
+  const lines = pairs
+    .filter(([, value]) => value && String(value).trim())
+    .map(([label, value]) => `${label}: ${value}`);
+  return intro + lines.join("\n") + outro;
+}
+
+const MAIL_OUTRO =
+  "\n\nNote: Resume/CV was attached via the upload field. Please request it separately if not received.";
+
+/* A role pre-selected from the footer or another page. */
+function readPendingRole() {
+  try {
+    const role = sessionStorage.getItem("openRole");
+    return role && POSITIONS.some((pos) => pos.id === role) ? role : null;
+  } catch {
+    return null;
+  }
 }
 
 function renderParagraphs(paragraphs) {
@@ -720,7 +743,7 @@ function renderParagraphs(paragraphs) {
    ============================================================ */
 
 export default function CareerHome() {
-  const [activeRole, setActiveRole] = useState("graphic-designer");
+  const [activeRole, setActiveRole] = useState(() => readPendingRole() || "graphic-designer");
   const [activeFilter, setActiveFilter] = useState("all");
   const [detailsOpenMap, setDetailsOpenMap] = useState({});
   const [formOpenMap, setFormOpenMap] = useState({});
@@ -777,23 +800,33 @@ export default function CareerHome() {
     });
   }, []);
 
-  // SESSIONSTORAGE — pre-select role from footer / other-page links
+  // SESSIONSTORAGE — scroll to the role pre-selected by footer / other-page
+  // links. The role itself is seeded by useState above.
   useEffect(() => {
-    const role = sessionStorage.getItem("openRole");
-    if (!role) return;
-    sessionStorage.removeItem("openRole");
-    const match = POSITIONS.find((p) => p.id === role);
-    if (!match) return;
-    setActiveRole(role);
-    setTimeout(() => {
-      const section = document.getElementById("open-positions");
-      if (section) {
-        const nb = document.getElementById("navbar");
-        const offset = nb ? nb.offsetHeight + 8 : 0;
-        window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
+    if (!readPendingRole()) return undefined;
+    const timer = setTimeout(() => {
+      try {
+        sessionStorage.removeItem("openRole");
+      } catch {
+        /* storage is unavailable in some private-browsing modes */
       }
+      const section = document.getElementById("open-positions");
+      if (!section) return;
+      const nb = document.getElementById("navbar");
+      const offset = nb ? nb.offsetHeight + 8 : 0;
+      window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
     }, 100);
+    return () => clearTimeout(timer);
   }, []);
+
+  function handleFilterChange(key) {
+    setActiveFilter(key);
+    if (key === "all") return;
+    const current = POSITIONS.find((pos) => pos.id === activeRole);
+    if (current && current.type === key) return;
+    const first = POSITIONS.find((pos) => pos.type === key);
+    if (first) setActiveRole(first.id);
+  }
 
   function handleSelectRole(position) {
     setActiveRole(position.id);
@@ -838,6 +871,16 @@ export default function CareerHome() {
       }
       return next;
     });
+  }
+
+  // The FAQ questions and the role menu are divs/lis, so they need explicit keys.
+  function keyActivate(handler) {
+    return (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        handler();
+      }
+    };
   }
 
   function handleFaqToggle(index) {
@@ -887,37 +930,42 @@ export default function CareerHome() {
     const form = e.target;
     const get = (n) => {
       const el = form.querySelector(`[name="${n}"]`);
-      return el ? el.value : "—";
+      return el ? el.value.trim() : "";
     };
     const to = "flashlabhr@gmail.com";
-    const cc = "ankith%40flashlabcreative.com";
+    const cc = "ankith@flashlabcreative.com";
     const subject = `Career Application — ${positionName} | Flashlab Creative`;
-    const body =
-      "New Career Application — Flashlab Creative\n\n" +
-      `Position: ${positionName}\n` +
-      `Name: ${get("fname")} ${get("lname")}\n` +
-      `Email: ${get("email")}\n` +
-      `Phone: ${get("phone")}\n` +
-      `City: ${get("city")}\n` +
-      `College: ${get("college")}\n` +
-      `Course: ${get("course")}\n` +
-      `Graduation Year: ${get("graduation")}\n` +
-      `Area of Interest: ${get("interest")}\n` +
-      `Experience: ${get("exp") || get("framework") || get("software") || "—"}\n` +
-      `Previous Job Title: ${get("prev")}\n` +
-      `Platforms: ${get("platforms")}\n` +
-      `Tech Stack: ${get("stack")}\n` +
-      `SEO Tools: ${get("tools")}\n` +
-      `Duration: ${get("duration")}\n` +
-      `Open to Full-Time: ${get("fulltime")}\n` +
-      `When Can Start: ${get("start")}\n` +
-      `Portfolio: ${get("portfolio") || "—"}\n` +
-      `Instagram: ${get("instagram") || "—"}\n` +
-      `LinkedIn: ${get("linkedin") || "—"}\n` +
-      `Why Join: ${get("why")}\n` +
-      `Heard From: ${get("heard") || "—"}\n\n` +
-      "Note: Resume/CV was attached via the upload field. Please request it separately if not received.";
-    window.location.href = `mailto:${to}?cc=${cc}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const body = buildMailBody(
+      "New Career Application — Flashlab Creative\n\n",
+      [
+        ["Position", positionName],
+        ["Name", `${get("fname")} ${get("lname")}`.trim()],
+        ["Email", get("email")],
+        ["Phone", get("phone")],
+        ["City", get("city")],
+        ["College", get("college")],
+        ["Course", get("course")],
+        ["Graduation Year", get("graduation")],
+        ["Area of Interest", get("interest")],
+        ["Experience", get("exp")],
+        ["Primary Software", get("software")],
+        ["Primary Framework", get("framework")],
+        ["Previous Job Title", get("prev")],
+        ["Platforms", get("platforms")],
+        ["Tech Stack", get("stack")],
+        ["SEO Tools", get("tools")],
+        ["Duration", get("duration")],
+        ["Open to Full-Time", get("fulltime")],
+        ["When Can Start", get("start")],
+        ["Portfolio", get("portfolio")],
+        ["Instagram", get("instagram")],
+        ["LinkedIn", get("linkedin")],
+        ["Why Join", get("why")],
+        ["Heard From", get("heard")],
+      ],
+      MAIL_OUTRO
+    );
+    window.location.href = `mailto:${to}?cc=${encodeURIComponent(cc)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   function handleOpenFormSubmit(e) {
@@ -925,40 +973,44 @@ export default function CareerHome() {
     const form = e.target;
     const get = (n) => {
       const el = form.querySelector(`[name="${n}"]`);
-      return el ? el.value : "—";
+      return el ? el.value.trim() : "";
     };
     const to = "flashlabhr@gmail.com";
-    const cc = "ankith%40flashlabcreative.com";
+    const cc = "ankith@flashlabcreative.com";
     const subject = `Open Application — ${get("role_name")} | Flashlab Creative`;
-    const body =
-      "Open Application — Flashlab Creative\n\n" +
-      `Name: ${get("fname")} ${get("lname")}\n` +
-      `Email: ${get("email")}\n` +
-      `Phone: ${get("phone")}\n` +
-      `City: ${get("city")}\n` +
-      `Role Type: ${get("role_type")}\n` +
-      `Role Applied For: ${get("role_name")}\n` +
-      `Internship Duration: ${get("intern_duration") || "—"}\n` +
-      `Open to Full-Time: ${get("convert_fulltime") || "—"}\n` +
-      `Notice Period / Start: ${get("notice") || "—"}\n` +
-      `Expected Salary: ${get("salary") || "—"}\n` +
-      `Why This Role: ${get("why_role")}\n` +
-      `How Company Benefits: ${get("company_benefit")}\n` +
-      `Portfolio / Resume: ${get("portfolio") || "—"}\n` +
-      `Instagram: ${get("instagram") || "—"}\n` +
-      `LinkedIn: ${get("linkedin") || "—"}\n` +
-      `Heard From: ${get("heard")}\n\n` +
-      "Note: Resume/CV was attached via the upload field. Please request it separately if not received.";
-    window.location.href = `mailto:${to}?cc=${cc}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const body = buildMailBody(
+      "Open Application — Flashlab Creative\n\n",
+      [
+        ["Name", `${get("fname")} ${get("lname")}`.trim()],
+        ["Email", get("email")],
+        ["Phone", get("phone")],
+        ["City", get("city")],
+        ["Role Type", get("role_type")],
+        ["Role Applied For", get("role_name")],
+        ["Internship Duration", get("intern_duration")],
+        ["Open to Full-Time", get("convert_fulltime")],
+        ["Notice Period / Start", get("notice")],
+        ["Expected Salary", get("salary")],
+        ["Why This Role", get("why_role")],
+        ["How Company Benefits", get("company_benefit")],
+        ["Portfolio / Resume", get("portfolio")],
+        ["Instagram", get("instagram")],
+        ["LinkedIn", get("linkedin")],
+        ["Heard From", get("heard")],
+      ],
+      MAIL_OUTRO
+    );
+    window.location.href = `mailto:${to}?cc=${encodeURIComponent(cc)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
   function renderResumeUpload(slug) {
     const zoneId = `${slug}-resume-zone`;
     const chosenId = `${slug}-resume-chosen`;
+    const inputId = `${slug}-resume-input`;
     const fileName = resumeFiles[chosenId];
     return (
       <>
-        <label>
+        <label htmlFor={inputId}>
           Resume / CV{" "}
           <span style={{ color: "var(--muted)", fontWeight: 400, textTransform: "none", letterSpacing: 0 }}>
             (Optional)
@@ -971,7 +1023,7 @@ export default function CareerHome() {
           onDragLeave={() => handleDragLeave(zoneId)}
           onDrop={() => handleDrop(zoneId)}
         >
-          <input type="file" name="resume" accept=".pdf" data-resume-chosen={chosenId} onChange={(e) => handleResumeChange(e, chosenId)} />
+          <input type="file" id={inputId} name="resume" accept=".pdf" data-resume-chosen={chosenId} onChange={(e) => handleResumeChange(e, chosenId)} />
           <div className="resume-upload-icon"><i className="ri-file-pdf-2-line"></i></div>
           <div className="resume-upload-primary"><span>Click to upload</span> or drag &amp; drop</div>
           <div className="resume-upload-hint">Upload file in PDF format &nbsp; &nbsp; Max 5MB</div>
@@ -983,7 +1035,9 @@ export default function CareerHome() {
     );
   }
 
-  function renderFormBlock(block, key) {
+  const openField = (field) => renderFormField(field, "open");
+
+  function renderFormBlock(block, key, prefix) {
     switch (block.type) {
       case "section":
         return (
@@ -995,20 +1049,20 @@ export default function CareerHome() {
         return (
           <div className="form-row" key={key}>
             {block.fields.map((f) => (
-              <div className="form-field" key={f.name}>{renderFormField(f)}</div>
+              <div className="form-field" key={f.name}>{renderFormField(f, prefix)}</div>
             ))}
           </div>
         );
       case "full":
         return (
           <div className="form-field full" style={{ marginBottom: "14px" }} key={key}>
-            {renderFormField(block.field)}
+            {renderFormField(block.field, prefix)}
           </div>
         );
       case "standalone":
         return (
           <div className="form-field" style={{ marginBottom: "14px" }} key={key}>
-            {renderFormField(block.field)}
+            {renderFormField(block.field, prefix)}
           </div>
         );
       case "resume":
@@ -1041,7 +1095,7 @@ export default function CareerHome() {
           {position.form.subAfter}
         </p>
         <form data-position={position.form.position} onSubmit={(e) => handleFormSubmit(e, position.form.position)}>
-          {position.form.blocks.map((block, i) => renderFormBlock(block, i))}
+          {position.form.blocks.map((block, i) => renderFormBlock(block, i, position.slug))}
         </form>
       </div>
     );
@@ -1073,14 +1127,14 @@ export default function CareerHome() {
           </p>
         )}
         <div className="pos-actions">
-          <button className="btn-primary" onClick={() => handleToggleDetails(position)}>
+          <button type="button" className="btn-primary" onClick={() => handleToggleDetails(position)}>
             {detailsOpenMap[position.id] ? (
               <>Hide Details <i className="ri-arrow-up-s-line"></i></>
             ) : (
               <>View Job Details <i className="ri-arrow-down-s-line"></i></>
             )}
           </button>
-          <button className="btn-outline-accent" onClick={() => handleToggleForm(position)}>
+          <button type="button" className="btn-outline-accent" onClick={() => handleToggleForm(position)}>
             Apply Now <i className="ri-send-plane-line"></i>
           </button>
         </div>
@@ -1117,7 +1171,11 @@ export default function CareerHome() {
         data-role={position.id}
         data-type={position.type}
         style={{ display: visible ? "" : "none" }}
+        role="button"
+        tabIndex={visible ? 0 : -1}
+        aria-pressed={activeRole === position.id}
         onClick={() => handleSelectRole(position)}
+        onKeyDown={keyActivate(() => handleSelectRole(position))}
       >
         <i className={position.menuIcon}></i> {position.menuLabel} <span className="pos-menu-badge">Open</span>
       </li>
@@ -1132,7 +1190,7 @@ export default function CareerHome() {
         <div className="testi-text-wrap">
           <p>{renderParagraphs(t.paragraphs)}</p>
         </div>
-        <button className={`testi-viewmore${isExpanded ? " expanded" : ""}`} data-testi={t.id} onClick={() => handleTestiToggle(t.id)}>
+        <button type="button" className={`testi-viewmore${isExpanded ? " expanded" : ""}`} data-testi={t.id} onClick={() => handleTestiToggle(t.id)}>
           {isExpanded ? "View Less " : "View More "}<i className="ri-arrow-down-s-line"></i>
         </button>
         <div className="testi-author">
@@ -1162,7 +1220,7 @@ export default function CareerHome() {
             </div>
             <div className="reveal-right">
               <div className="hero-img-wrap">
-                <img src="images/team-collaboration-office-2.png" alt="Flashlab Creative Team" />
+                <img src="/images/team-collaboration-office-2.png" alt="Flashlab Creative Team" />
               </div>
             </div>
             <div className="hero-actions mobile-hero-actions reveal" style={{ width: "100%", animationDelay: "0.4s" }}>
@@ -1187,7 +1245,7 @@ export default function CareerHome() {
           <div className="life-collage reveal">
             {LIFE_CELLS.map((cell, i) => (
               <div className="life-cell" key={i}>
-                <img src={cell.src} alt={cell.alt} />
+                <img src={cell.src} alt={cell.alt} loading="lazy" decoding="async" />
                 <div className="life-cell-overlay"><span className="life-cell-label">{cell.label}</span></div>
               </div>
             ))}
@@ -1242,10 +1300,11 @@ export default function CareerHome() {
                   { key: "internship", label: "Internship" },
                 ].map((tab) => (
                   <button
+                    type="button"
                     key={tab.key}
                     className={`pos-filter-tab${activeFilter === tab.key ? " active" : ""}`}
                     data-filter={tab.key}
-                    onClick={() => setActiveFilter(tab.key)}
+                    onClick={() => handleFilterChange(tab.key)}
                   >
                     {tab.label}
                   </button>
@@ -1302,23 +1361,23 @@ export default function CareerHome() {
                 We hire for passion as much as we hire for skill.
               </p>
               <div className="no-role-actions">
-                <a href="connect.html" className="btn-primary">
+                <Link to="/connect" className="btn-primary">
                   Contact Us <i className="ri-arrow-right-line"></i>
-                </a>
-                <button className="btn-outline-accent" onClick={handleToggleOpenForm}>
+                </Link>
+                <button type="button" className="btn-outline-accent" onClick={handleToggleOpenForm}>
                   Send Your Resume <i className="ri-send-plane-line"></i>
                 </button>
               </div>
             </div>
             <div className="instagram-placeholder">
-              <img src="images/flashlab_office_under_200kb.jpg.jpeg" alt="Creative Team" />
+              <img src="/images/flashlab_office_under_200kb.jpg.jpeg" alt="Flashlab Creative office" loading="lazy" decoding="async" />
             </div>
           </div>
 
           {/* OPEN APPLICATION FORM */}
           <div className={`open-form-outer${openApplicationOpen ? " open" : ""}`} id="open-application-form">
             <div className="pos-form-wrap open" style={{ marginTop: 0 }}>
-              <button className="form-close-btn" onClick={handleToggleOpenForm}>
+              <button type="button" className="form-close-btn" onClick={handleToggleOpenForm}>
                 <i className="ri-arrow-left-line"></i> Close Form
               </button>
               <div className="pos-form-title">Open Application</div>
@@ -1329,20 +1388,20 @@ export default function CareerHome() {
               <form data-open-form onSubmit={handleOpenFormSubmit}>
                 <div className="pos-section-title" style={{ marginTop: "24px" }}>PERSONAL DETAILS</div>
                 <div className="form-row">
-                  <div className="form-field">{renderFormField({ name: "fname", label: "First Name", required: true, type: "text", placeholder: "First name" })}</div>
-                  <div className="form-field">{renderFormField({ name: "lname", label: "Last Name", required: true, type: "text", placeholder: "Last name" })}</div>
+                  <div className="form-field">{openField({ name: "fname", label: "First Name", required: true, type: "text", placeholder: "First name" })}</div>
+                  <div className="form-field">{openField({ name: "lname", label: "Last Name", required: true, type: "text", placeholder: "Last name" })}</div>
                 </div>
                 <div className="form-row">
-                  <div className="form-field">{renderFormField({ name: "email", label: "Email", required: true, type: "email", placeholder: "you@email.com" })}</div>
-                  <div className="form-field">{renderFormField({ name: "phone", label: "Phone", required: true, type: "tel", placeholder: "+91 XXXXX XXXXX" })}</div>
+                  <div className="form-field">{openField({ name: "email", label: "Email", required: true, type: "email", placeholder: "you@email.com" })}</div>
+                  <div className="form-field">{openField({ name: "phone", label: "Phone", required: true, type: "tel", placeholder: "+91 XXXXX XXXXX" })}</div>
                 </div>
                 <div className="form-row">
-                  <div className="form-field">{renderFormField({ name: "city", label: "City", required: true, type: "text", placeholder: "Your city" })}</div>
+                  <div className="form-field">{openField({ name: "city", label: "City", required: true, type: "text", placeholder: "Your city" })}</div>
                 </div>
                 <div className="pos-section-title" style={{ marginTop: "24px" }}>ROLE TYPE</div>
                 <div className="form-row">
                   <div className="form-field">
-                    {renderFormField({
+                    {openField({
                       name: "role_type",
                       label: "Are You Looking For?",
                       required: true,
@@ -1357,47 +1416,50 @@ export default function CareerHome() {
                     })}
                   </div>
                 </div>
-                <div id="open-internship-fields" style={{ display: openRoleType === "internship" ? "" : "none" }}>
-                  <div className="form-row">
-                    <div className="form-field">
-                      {renderFormField({ name: "intern_duration", label: "How Long Are You Available?", type: "select", defaultOption: "Select Duration", options: ["1 Month", "2 Months", "3 Months", "6 Months", "Flexible / Open Ended"] })}
-                    </div>
-                    <div className="form-field">
-                      {renderFormField({ name: "convert_fulltime", label: "Open To Full-Time Conversion?", type: "select", defaultOption: "Select", options: ["Yes", "No", "Maybe"] })}
-                    </div>
-                  </div>
-                </div>
-                <div id="open-fulltime-fields" style={{ display: openRoleType === "fulltime" ? "" : "none" }}>
-                  <div className="form-row">
-                    <div className="form-field">
-                      <label>Notice Period / When Can You Start? *</label>
-                      <input type="text" name="notice" placeholder="Immediately / 1 month notice..." />
-                    </div>
-                    <div className="form-field">
-                      {renderFormField({ name: "salary", label: "Expected Salary (Annual)", type: "text", placeholder: "e.g. ?3.5 LPA or Open to discuss" })}
+                {openRoleType === "internship" && (
+                  <div id="open-internship-fields">
+                    <div className="form-row">
+                      <div className="form-field">
+                        {openField({ name: "intern_duration", label: "How Long Are You Available?", type: "select", defaultOption: "Select Duration", options: ["1 Month", "2 Months", "3 Months", "6 Months", "Flexible / Open Ended"] })}
+                      </div>
+                      <div className="form-field">
+                        {openField({ name: "convert_fulltime", label: "Open To Full-Time Conversion?", type: "select", defaultOption: "Select", options: ["Yes", "No", "Maybe"] })}
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
+                {openRoleType === "fulltime" && (
+                  <div id="open-fulltime-fields">
+                    <div className="form-row">
+                      <div className="form-field">
+                        {openField({ name: "notice", label: "Notice Period / When Can You Start?", required: true, type: "text", placeholder: "Immediately / 1 month notice..." })}
+                      </div>
+                      <div className="form-field">
+                        {openField({ name: "salary", label: "Expected Salary (Annual)", type: "text", placeholder: "e.g. \u20B93.5 LPA or Open to discuss" })}
+                      </div>
+                    </div>
+                  </div>
+                )}
                 <div className="pos-section-title" style={{ marginTop: "24px" }}>ROLE DETAILS</div>
                 <div className="form-field full" style={{ marginBottom: "14px" }}>
-                  {renderFormField({ name: "role_name", label: "What Role Are You Applying For?", required: true, type: "text", placeholder: "e.g. Video Editor, Photographer, Content Writer..." })}
+                  {openField({ name: "role_name", label: "What Role Are You Applying For?", required: true, type: "text", placeholder: "e.g. Video Editor, Photographer, Content Writer..." })}
                 </div>
                 <div className="form-field full" style={{ marginBottom: "14px" }}>
-                  {renderFormField({ name: "why_role", label: "Why This Specific Role at Flashlab Creative?", required: true, type: "textarea", placeholder: "Tell us what draws you to this particular role and why you're the right person for it..." })}
+                  {openField({ name: "why_role", label: "Why This Specific Role at Flashlab Creative?", required: true, type: "textarea", placeholder: "Tell us what draws you to this particular role and why you're the right person for it..." })}
                 </div>
                 <div className="form-field full" style={{ marginBottom: "14px" }}>
-                  {renderFormField({ name: "company_benefit", label: "How Will the Company Benefit From You?", required: true, type: "textarea", placeholder: "What value, skills, or perspective do you bring that will make a measurable difference at Flashlab Creative?" })}
+                  {openField({ name: "company_benefit", label: "How Will the Company Benefit From You?", required: true, type: "textarea", placeholder: "What value, skills, or perspective do you bring that will make a measurable difference at Flashlab Creative?" })}
                 </div>
                 <div className="pos-section-title" style={{ marginTop: "24px" }}>SHOW US WHO YOU ARE</div>
                 <div className="form-row">
-                  <div className="form-field">{renderFormField({ name: "instagram", label: "Instagram Handle", type: "text", placeholder: "@yourhandle" })}</div>
-                  <div className="form-field">{renderFormField({ name: "linkedin", label: "LinkedIn Profile", type: "url", placeholder: "https://linkedin.com/in/yourprofile" })}</div>
+                  <div className="form-field">{openField({ name: "instagram", label: "Instagram Handle", type: "text", placeholder: "@yourhandle" })}</div>
+                  <div className="form-field">{openField({ name: "linkedin", label: "LinkedIn Profile", type: "url", placeholder: "https://linkedin.com/in/yourprofile" })}</div>
                 </div>
                 <div className="form-field full" style={{ marginBottom: "14px" }}>
-                  {renderFormField({ name: "portfolio", label: "Portfolio / Resume Link", type: "url", placeholder: "https://yourportfolio.com or Google Drive link" })}
+                  {openField({ name: "portfolio", label: "Portfolio / Resume Link", type: "url", placeholder: "https://yourportfolio.com or Google Drive link" })}
                 </div>
                 <div className="form-row">
-                  <div className="form-field">{renderFormField({ name: "heard", label: "Where Did You Hear About Us?", required: true, type: "text", placeholder: "Instagram, Google, Friend..." })}</div>
+                  <div className="form-field">{openField({ name: "heard", label: "Where Did You Hear About Us?", required: true, type: "text", placeholder: "Instagram, Google, Friend..." })}</div>
                 </div>
                 <div className="pos-section-title" style={{ marginTop: "24px" }}>Upload Resume</div>
                 <div className="form-field full" style={{ marginBottom: "14px" }}>
@@ -1446,12 +1508,19 @@ export default function CareerHome() {
               <span className="sec-eyebrow" style={{ marginBottom: "14px", display: "block" }}>&mdash; Got Questions?</span>
               <h2>Frequently<br />Asked <em>Questions</em></h2>
               <p>Looking for your next opportunity can feel overwhelming, and we know you probably have a few questions before applying. To make things easier, we've answered some of the most common questions about our hiring process, internships, and what it's like to work at FlashLab Creative. If you can't find the information you're looking for, don't hesitate to get in touch — we're always happy to help.</p>
-              <a href="connect.html" className="faq-contact-btn">Contact Us <i className="ri-arrow-right-line"></i></a>
+              <Link to="/connect" className="faq-contact-btn">Contact Us <i className="ri-arrow-right-line"></i></Link>
             </div>
             <div className="faq-list reveal-right">
               {FAQS.map((faq, i) => (
                 <div className="faq-item" key={i}>
-                  <div className={`faq-q${openFaqIndex === i ? " open" : ""}`} onClick={() => handleFaqToggle(i)}>
+                  <div
+                    className={`faq-q${openFaqIndex === i ? " open" : ""}`}
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={openFaqIndex === i}
+                    onClick={() => handleFaqToggle(i)}
+                    onKeyDown={keyActivate(() => handleFaqToggle(i))}
+                  >
                     {faq.q}<i className="ri-add-line"></i>
                   </div>
                   <div className={`faq-a${openFaqIndex === i ? " open" : ""}`}>{faq.a}</div>
